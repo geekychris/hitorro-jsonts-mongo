@@ -43,6 +43,7 @@ public class JVSCodecIdMappingTest {
     
     @BeforeAll
     void setUp() {
+        com.hitorro.mongo.MongoTestSupport.assumeAvailable();
         try {
             client = JVSReactiveMongoClient.builder()
                 .connectionString("mongodb://localhost:27017")
@@ -55,7 +56,8 @@ public class JVSCodecIdMappingTest {
         } catch (Exception e) {
             System.err.println("❌ Failed to connect to MongoDB");
             System.err.println("   Please start MongoDB using: ./start-mongodb.sh");
-            throw new RuntimeException("MongoDB not available", e);
+            client = null;
+            org.junit.jupiter.api.Assumptions.abort("MongoDB not available: " + e);
         }
     }
     

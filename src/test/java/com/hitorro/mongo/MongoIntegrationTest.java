@@ -51,6 +51,7 @@ public class MongoIntegrationTest {
     
     @BeforeAll
     void setUp() {
+        com.hitorro.mongo.MongoTestSupport.assumeAvailable();
         try {
             // Connect to Docker MongoDB instance
             client = JVSReactiveMongoClient.builder()
@@ -65,7 +66,8 @@ public class MongoIntegrationTest {
         } catch (Exception e) {
             System.err.println("❌ Failed to connect to MongoDB on localhost:27017");
             System.err.println("   Please start MongoDB using: ./start-mongodb.sh");
-            throw new RuntimeException("MongoDB not available", e);
+            client = null;
+            org.junit.jupiter.api.Assumptions.abort("MongoDB not available: " + e);
         }
     }
     
