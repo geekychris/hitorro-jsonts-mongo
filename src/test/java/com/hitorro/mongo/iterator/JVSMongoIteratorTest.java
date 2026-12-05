@@ -51,6 +51,7 @@ public class JVSMongoIteratorTest {
     
     @BeforeAll
     void setUp() {
+        com.hitorro.mongo.MongoTestSupport.assumeAvailable();
         try {
             client = JVSReactiveMongoClient.builder()
                 .connectionString("mongodb://localhost:27017")
@@ -63,7 +64,8 @@ public class JVSMongoIteratorTest {
         } catch (Exception e) {
             System.err.println("❌ Failed to connect to MongoDB on localhost:27017");
             System.err.println("   Please start MongoDB using: ./start-mongodb.sh");
-            throw new RuntimeException("MongoDB not available", e);
+            client = null;
+            org.junit.jupiter.api.Assumptions.abort("MongoDB not available: " + e);
         }
     }
     

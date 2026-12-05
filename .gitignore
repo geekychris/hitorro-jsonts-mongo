@@ -36,3 +36,6 @@ buildNumber.properties
 
 # Docker
 docker-compose.override.yml
+
+# Local Maven repository used by CI (settings-ci.xml)
+.mvn-repo/
