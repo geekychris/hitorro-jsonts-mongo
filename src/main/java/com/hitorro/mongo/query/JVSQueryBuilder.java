@@ -311,9 +311,9 @@ public class JVSQueryBuilder {
             } else if (key.startsWith("$inc.")) {
                 updates.add(Updates.inc(key.substring(5), JsonValues.asInt(value)));
             } else if (key.startsWith("$push.")) {
-                updates.add(Updates.push(key.substring(5), convertJsonNode(value)));
+                updates.add(Updates.push(key.substring(6), convertJsonNode(value)));
             } else if (key.startsWith("$pull.")) {
-                updates.add(Updates.pull(key.substring(5), convertJsonNode(value)));
+                updates.add(Updates.pull(key.substring(6), convertJsonNode(value)));
             } else if (key.startsWith("$unset.")) {
                 updates.add(Updates.unset(key.substring(7)));
             } else {
