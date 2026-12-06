@@ -96,9 +96,6 @@ class JVSQueryBuilderTest {
         assertEquals(List.of(BsonDocument.parse("{\"$unset\": {\"a\": \"\"}}")), upd("{\"$unset.a\":true}"));
     }
 
-    // Known production bug: "$push."/"$pull." are 6 chars but substring(5) is used, so the field
-    // name keeps a leading dot (".l"). Out of scope for HITORRO-35; enable once fixed.
-    @org.junit.jupiter.api.Disabled("known bug: $push./$pull. prefix off by one in JVSQueryBuilder.toUpdateBson")
     @Test
     void updatePushAndPullMapToOperators() throws Exception {
         assertEquals(List.of(BsonDocument.parse("{\"$push\": {\"l\": 5}}")), upd("{\"$push.l\":5}"));
